@@ -10,7 +10,7 @@ spec:
     kind: Deployment
     name: {{ include "llama.fullname" . }}
   minReplicaCount: {{ .Values.autoscaling.minReplicas }}
-  maxReplicaCount: {{ .Values.autoscaling.maxReplicas }}
+  maxReplicaCount: {{ include "llama.maxReplicas" . }}
   pollingInterval: 30
   cooldownPeriod: {{ .Values.autoscaling.idleCooldownSeconds }}
   advanced:
@@ -25,7 +25,7 @@ spec:
       metadata:
         serverAddress: {{ .Values.autoscaling.prometheusUrl }}
         metricName: vllm_num_requests_running
-        threshold: "1"
+        threshold: {{ .Values.autoscaling.targetInFlightPerReplica | quote }}
         query: |
           sum(vllm:num_requests_running{model_name=~".*"}) +
           sum(vllm:num_requests_waiting{model_name=~".*"})

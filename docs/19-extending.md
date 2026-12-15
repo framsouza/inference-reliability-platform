@@ -16,7 +16,8 @@ apps/
 └── mistral.yaml        release: mistral, model: mistralai/Mistral-7B-Instruct-v0.3
 ```
 
-Duplicate `apps/llama.yaml` as `apps/mistral.yaml`:
+Duplicate `apps/llama.yaml` (an ApplicationSet) as `apps/mistral.yaml`,
+changing `metadata.name` and the template's `name` to `mistral`, and:
 
 ```yaml
 spec:
@@ -91,6 +92,11 @@ Details: [`08-gateway-envoy.md`](08-gateway-envoy.md).
 ## 4. Multi-GPU / multi-node scaling
 
 Single-node is the launchable's baseline. Going multi-GPU or multi-node:
+
+> **Multi-GPU on one node is now built in** — see
+> [`21-multi-gpu.md`](21-multi-gpu.md): the GPU count is detected at
+> bootstrap and the chart sizes itself from it.
+> The notes below are kept for context.
 
 ### Multi-GPU on one node (tensor parallelism)
 
